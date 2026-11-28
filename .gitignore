@@ -1,0 +1,38 @@
+﻿# WordPress Git Ignore Rules
+
+# Sensitive configuration - NEVER commit live DB credentials
+wp-config.php
+
+# Large media uploads (preserve on server/storage, exclude from code repo)
+wp-content/uploads/
+
+# Caches, logs, and temporary files
+wp-content/cache/
+wp-content/litespeed/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+*.log
+*.sql
+*.sqlite
+
+# Archives & Backups
+*.zip
+*.tar.gz
+*.tar
+*.gz
+*.rar
+*.7z
+.htaccess.bk
+
+# System and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Environment files
+.env
+.env.*
