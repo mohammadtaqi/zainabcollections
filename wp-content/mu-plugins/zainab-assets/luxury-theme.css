@@ -658,3 +658,31 @@ form.cart .single_add_to_cart_button {
     letter-spacing: 2px !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   0. Emergency Desktop Unblocker (Overrides Additional CSS Blocker)
+   -------------------------------------------------------------------------- */
+@media only screen and (min-width: 0px) {
+  body::before {
+    content: none !important;
+    display: none !important;
+  }
+}
+@media only screen and (min-width: 768px) {
+  body * {
+    display: revert !important;
+  }
+  body header,
+  body div,
+  body section,
+  body main,
+  body footer,
+  body nav,
+  body article,
+  body p,
+  body h1, body h2, body h3, body h4, body h5, body h6,
+  body ul, body ol, body li,
+  body a, body span, body img, body button, body form {
+    display: revert !important;
+  }
+}

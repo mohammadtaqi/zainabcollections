@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Zainab Collection - Haute Couture Luxury Suite
  * Description: Transforms Zainab Collection into a world-class luxury modest fashion e-commerce boutique on desktop and mobile.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Antigravity Luxury Design
  */
 
@@ -11,15 +11,43 @@ if (!defined('ABSPATH')) {
 }
 
 class Zainab_Luxury_Suite {
-    const VERSION = '1.0.0';
+    const VERSION = '1.0.1';
 
     public function __construct() {
+        // Unblock Desktop view & purge restriction
+        add_filter('wp_get_custom_css', array($this, 'clean_desktop_blocker_css'), 999);
+        add_action('init', array($this, 'purge_desktop_blocker_from_db'));
+
         add_action('wp_enqueue_scripts', array($this, 'enqueue_luxury_assets'), 999);
         add_action('astra_header_before', array($this, 'render_announcement_bar'), 5);
         add_action('wp_body_open', array($this, 'render_announcement_bar_fallback'), 5);
         add_action('woocommerce_single_product_summary', array($this, 'render_single_product_badges'), 35);
         add_action('wp_footer', array($this, 'render_mobile_bottom_nav'), 99);
         add_action('wp_footer', array($this, 'render_whatsapp_concierge'), 98);
+    }
+
+    /**
+     * Remove the desktop blocker rule from Customizer CSS output
+     */
+    public function clean_desktop_blocker_css($css) {
+        if (empty($css)) return $css;
+        $cleaned = preg_replace('/@media[^{]*min-width[^{]*\{[\s\S]*?Please open this website on mobile device[\s\S]*?\}\s*\}/i', '', $css);
+        $cleaned = str_replace('Please open this website on mobile device.', '', $cleaned);
+        return $cleaned;
+    }
+
+    /**
+     * Permanently remove the desktop blocker rule from the database
+     */
+    public function purge_desktop_blocker_from_db() {
+        if (function_exists('wp_get_custom_css') && function_exists('wp_update_custom_css_post')) {
+            $custom_css = wp_get_custom_css();
+            if (strpos($custom_css, 'Please open this website on mobile device') !== false) {
+                $cleaned = preg_replace('/@media[^{]*min-width[^{]*\{[\s\S]*?Please open this website on mobile device[\s\S]*?\}\s*\}/i', '', $custom_css);
+                $cleaned = str_replace('Please open this website on mobile device.', '', $cleaned);
+                wp_update_custom_css_post($cleaned);
+            }
+        }
     }
 
     /**
